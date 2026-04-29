@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOP-006 — Client Onboarding & Campaign Launch Process · Scalix OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F5F0;--ink:#1A1A18;--ink2:#4A4A45;--ink3:#9A9A92;
+  --white:#fff;--rule:#DEDBD3;--nav-h:56px;
+  --serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55}
+/* NAV */
+nav{position:sticky;top:0;z-index:99;background:rgba(247,245,240,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 36px;height:var(--nav-h)}
+.nav-brand{font-family:var(--serif);font-size:17px;color:var(--ink);text-decoration:none}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-home{font-size:12px;color:var(--ink3);text-decoration:none;padding:5px 12px;border:1px solid var(--rule);border-radius:20px;transition:all .15s}
+.nav-home:hover{background:var(--ink);color:var(--bg);border-color:transparent}
+.nav-tag{background:var(--ink);color:var(--bg);font-size:10px;font-weight:600;letter-spacing:.06em;padding:4px 12px;border-radius:20px}
+/* HERO */
+.hero{max-width:1100px;margin:0 auto;padding:56px 36px 40px;border-bottom:1px solid var(--rule)}
+.hero-eye{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,4vw,48px);line-height:1.1;margin-bottom:16px}
+.hero-meta{display:flex;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-bottom:16px}
+.hero-meta strong{color:var(--ink)}
+.hero-purpose{font-size:15px;color:var(--ink2);line-height:1.65;max-width:700px;font-weight:300}
+/* SECTIONS */
+.page{max-width:1100px;margin:0 auto;padding:40px 36px}
+.section{margin-bottom:40px}
+.s-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.s-title{font-family:var(--serif);font-size:22px;margin-bottom:18px;color:var(--ink)}
+/* CARDS */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t-card{padding:22px 18px;display:flex;flex-direction:column;gap:10px}
+.t-tag{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:20px;width:fit-content}
+.t-name{font-family:var(--serif);font-size:18px;font-style:italic}
+.t-who{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.t-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.t-list li{font-size:12px;padding-left:12px;position:relative;line-height:1.4}
+.t-list li::before{content:'—';position:absolute;left:0;opacity:.4}
+.role-card{border-radius:10px;padding:22px 18px}
+.r-badge{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:20px;color:#fff;display:inline-block;margin-bottom:10px}
+.r-name{font-family:var(--serif);font-size:19px;margin-bottom:10px}
+.r-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.r-list li{font-size:12px;padding-left:14px;position:relative;line-height:1.4}
+.r-list li::before{content:'→';position:absolute;left:0;font-size:10px;top:1px;opacity:.6}
+.r-cta{margin-top:10px;font-size:11px;font-style:italic;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.05)}
+/* FLOW */
+.flow-row{display:grid;gap:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.flow4{grid-template-columns:repeat(4,1fr)}
+.flow5{grid-template-columns:repeat(5,1fr)}
+.flow3{grid-template-columns:repeat(3,1fr)}
+.fstep{padding:18px 16px;background:var(--white);border-right:1px solid var(--rule);position:relative}
+.fstep:last-child{border-right:none}
+.f-num{font-family:var(--serif);font-size:30px;font-style:italic;color:var(--rule);line-height:1;margin-bottom:5px}
+.f-who{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.f-title{font-size:12px;font-weight:500;color:var(--ink);line-height:1.4}
+/* CAPACITY */
+.caps-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.cap-card{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:24px;text-align:center}
+.cap-n{font-family:var(--serif);font-size:52px;font-style:italic;line-height:1}
+.cap-l{font-size:12px;font-weight:600;color:var(--ink2);margin-top:3px}
+.cap-sub{font-size:11px;color:var(--ink3)}
+.breach-box{background:var(--ink);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.breach-label{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FF6B6B;min-width:100px}
+.breach-pills{display:flex;gap:8px;flex-wrap:wrap}
+.breach-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:4px 10px;font-size:12px;color:#DDD}
+/* ESC */
+.esc-card{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:18px 16px}
+.esc-who{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.esc-timing{font-family:var(--serif);font-size:16px;font-style:italic;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}
+.esc-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.esc-list li{font-size:12px;color:var(--ink2);padding-left:14px;position:relative;line-height:1.4}
+.esc-list li::before{content:'↑';position:absolute;left:0;font-size:10px;color:#E24B4A}
+/* PROMO */
+.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.promo-card{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;display:flex;gap:10px}
+.p-n{font-family:var(--serif);font-size:22px;font-style:italic;color:var(--rule);min-width:18px;line-height:1}
+.p-title{font-size:12px;font-weight:600;margin-bottom:2px}
+.p-sub{font-size:11px;color:var(--ink2);line-height:1.4}
+/* ARTS */
+.arts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.art{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.art-icon{font-size:16px;margin-bottom:6px}
+.art-title{font-size:12px;font-weight:600;margin-bottom:5px}
+.art-fields{list-style:none;display:flex;flex-direction:column;gap:3px}
+.art-fields li{font-size:11px;color:var(--ink3);padding-left:10px;position:relative}
+.art-fields li::before{content:'–';position:absolute;left:0}
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.tbl th{background:var(--ink);color:var(--bg);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:8px 14px;text-align:left}
+.tbl td{padding:8px 14px;font-size:12px;color:var(--ink2);border-top:1px solid var(--rule);background:var(--white)}
+.tbl tr:nth-child(even) td{background:#F9F8F4}
+/* CHECKLIST */
+.check-list{list-style:none;display:flex;flex-direction:column;gap:6px;background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.check-list li{font-size:12px;color:var(--ink2);padding-left:18px;position:relative;line-height:1.45}
+.check-list li::before{content:'✓';position:absolute;left:0;color:#0F6E56;font-weight:600}
+/* BLOCKERS */
+.blockers{background:#FFF0F0;border:1px solid #F0A0A0;border-radius:8px;padding:14px 16px}
+.blockers-head{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#993C1D;margin-bottom:8px}
+.blockers ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.blockers ul li{font-size:12px;color:#6B2020;padding-left:16px;position:relative;line-height:1.4}
+.blockers ul li::before{content:'⛔';position:absolute;left:0;font-size:10px}
+/* TEMPLATE */
+.template-box{background:var(--ink);border-radius:8px;padding:14px 16px}
+.template-box .tl{list-style:none;display:flex;flex-direction:column;gap:6px}
+.template-box .tl li{font-size:12px;color:#CCC;padding-left:14px;position:relative;line-height:1.4}
+.template-box .tl li::before{content:'·';position:absolute;left:0;color:#888}
+/* STATUS */
+.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.status-card{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.status-icon{font-size:20px;margin-bottom:6px}
+.status-label{font-size:13px;font-weight:600;margin-bottom:4px}
+.status-desc{font-size:12px;color:var(--ink2);line-height:1.4}
+/* STAGES */
+.stages{display:flex;flex-direction:column;gap:6px}
+.stage{display:flex;align-items:flex-start;gap:12px;background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.stage-n{background:var(--ink);color:var(--bg);font-family:var(--serif);font-size:16px;font-style:italic;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;min-width:28px}
+.stage-body{}
+.stage-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.stage-owner{font-size:10px;color:var(--ink3);font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.stage-note{font-size:12px;color:var(--ink2);line-height:1.4}
+/* WEEK */
+.week-row{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.week-day{padding:14px 12px;background:var(--white);border-right:1px solid var(--rule);text-align:center}
+.week-day:last-child{border-right:none}
+.wd-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:6px}
+.wd-focus{font-size:11px;color:var(--ink2);line-height:1.4}
+/* BUCKETS */
+.buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bucket{border-radius:10px;padding:18px 16px}
+.bucket-pct{font-family:var(--serif);font-size:32px;font-style:italic;margin-bottom:4px}
+.bucket-label{font-size:13px;font-weight:600;margin-bottom:4px}
+.bucket-desc{font-size:11px;opacity:.7;margin-bottom:10px}
+/* NOTE */
+.note-box{background:var(--ink);border-radius:8px;padding:11px 16px;font-size:12px;color:#CCC;margin-top:8px}
+.warn-box{background:#FAEEDA;border:1px solid #E8A020;border-radius:8px;padding:10px 14px;font-size:12px;color:#412402;margin-top:8px}
+/* FOOTER */
+footer{border-top:1px solid var(--rule);padding:24px 36px;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;font-size:12px;color:var(--ink3)}
+/* RESPONSIVE */
+@media(max-width:800px){
+  nav{padding:0 16px}
+  .hero,.page{padding-left:16px;padding-right:16px}
+  .grid4,.flow4,.flow5,.week-row,.arts-grid,.promo-grid{grid-template-columns:1fr 1fr}
+  .grid3,.buckets,.status-grid{grid-template-columns:1fr}
+  .caps-grid,.grid2,.flow3{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:6px;text-align:center}
+}
+</style>
+</head>
+<body><nav>
+  <a href="index.html" class="nav-brand">Scalix OS</a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-home">← All SOPs</a>
+    <span class="nav-tag" style="background:#B06A00">SOP-006</span>
+  </div>
+</nav><div class="hero">
+  <div class="hero-eye" style="color:#B06A00">Onboarding & Launch</div>
+  <h1>SOP-006: Client Onboarding & Campaign Launch Process</h1>
+  <div class="hero-meta">
+    <span>Owner: <strong>CSM, Media Buyer, Head of Paid Media</strong></span>
+    <span>Applies to: <strong>Head of Paid Media, MB, CSM</strong></span>
+  </div>
+  <p class="hero-purpose">Ensure all new clients are launched with correct tracking, aligned expectations, and zero ambiguity. Onboarding is a controlled process with hard gates — if a gate is not passed, the process does not move forward.</p>
+</div>
+<div class="page"><div class="section"><div class="s-label">Section</div><div class="s-title">8-Stage Gate Framework</div><div class="stages"><div class="stage">
+  <div class="stage-n">1</div>
+  <div class="stage-body">
+    <div class="stage-title">Contract Signed</div>
+    <div class="stage-owner">Owner: Client → CSM</div>
+    <div class="stage-note">Deal closed, account added to pipeline</div>
+  </div>
+</div><div class="stage">
+  <div class="stage-n">2</div>
+  <div class="stage-body">
+    <div class="stage-title">Onboarding Message Sent</div>
+    <div class="stage-owner">Owner: CSM</div>
+    <div class="stage-note">Standard message sent with form link + all access requests</div>
+  </div>
+</div><div class="stage">
+  <div class="stage-n">3</div>
+  <div class="stage-body">
+    <div class="stage-title">Onboarding Form Received</div>
+    <div class="stage-owner">Owner: Client → CSM</div>
+    <div class="stage-note">❌ If incomplete → onboarding does not start</div>
+  </div>
+</div><div class="stage">
+  <div class="stage-n">4</div>
+  <div class="stage-body">
+    <div class="stage-title">Form Review & Validation</div>
+    <div class="stage-owner">Owner: MB + Head of Paid Media</div>
+    <div class="stage-note">Check completeness, clarity, assets, linked pages</div>
+  </div>
+</div><div class="stage">
+  <div class="stage-n">5</div>
+  <div class="stage-body">
+    <div class="stage-title">Google ↔ CRM Discrepancy Checks</div>
+    <div class="stage-owner">Owner: MB</div>
+    <div class="stage-note">Investigate platform vs CRM mismatches</div>
+  </div>
+</div><div class="stage">
+  <div class="stage-n">6</div>
+  <div class="stage-body">
+    <div class="stage-title">Client Clarification Loop</div>
+    <div class="stage-owner">Owner: CSM (sends), MB (compiles)</div>
+    <div class="stage-note">❌ Unresolved questions → campaign prep pauses</div>
+  </div>
+</div><div class="stage">
+  <div class="stage-n">7</div>
+  <div class="stage-body">
+    <div class="stage-title">Launch Alignment Call (Mandatory)</div>
+    <div class="stage-owner">Owner: CSM + MB + Head of PM</div>
+    <div class="stage-note">❌ No call = no launch (unless explicitly waived)</div>
+  </div>
+</div><div class="stage">
+  <div class="stage-n">8</div>
+  <div class="stage-body">
+    <div class="stage-title">Onboarding Complete</div>
+    <div class="stage-owner">Owner: All</div>
+    <div class="stage-note">Proceeds to SOP-007 Tracking Implementation</div>
+  </div>
+</div></div></div><div class="section"><div class="s-label">Section</div><div class="s-title">Onboarding Ownership Matrix</div><table class="tbl"><thead><tr><th>Area</th><th>Owner</th></tr></thead><tbody><tr><td>Onboarding form review</td><td>MB</td></tr><tr><td>Client clarification</td><td>CSM</td></tr><tr><td>Tracking coordination</td><td>MB</td></tr><tr><td>Tracking QA & sign-off</td><td>MB</td></tr><tr><td>Campaign build</td><td>MB / Senior MB</td></tr><tr><td>Launch readiness</td><td>Senior MB</td></tr><tr><td>Launch call</td><td>CSM + MB</td></tr><tr><td>Post-launch QA</td><td>MB</td></tr></tbody></table></div><div class="section"><div class="s-label">Section</div><div class="s-title">Launch Call Agenda (Stage 7)</div><ul class="check-list"><li>Onboarding context & core business goals</li><li>Tracking & measurement confirmation</li><li>Research & competitor insights</li><li>Strategy alignment (structure, targeting, budgets)</li><li>Campaign readiness confirmation</li><li>Pre-launch checklist & blockers</li><li>Go-live plan + first optimization window</li></ul></div></div>
+<footer>
+  <span>Scalix OS · SOP-006</span>
+  <span style="display:flex;gap:12px"><a href="sop-005.html" style="color:var(--ink3);text-decoration:none">← SOP-005</a><a href="sop-007.html" style="color:var(--ink);text-decoration:none">SOP-007 →</a></span>
+</footer>
+</body>
+</html>
